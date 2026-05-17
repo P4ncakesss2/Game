@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dftrpkfy22rxb"]
+
+[ext_resource type="PackedScene" uid="uid://st70n5m3x1k6" path="res://models/character.glb" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://d2lcdqh38pwas" path="res://scripts/PlayerController.cs" id="1_qhqgy"]
+[ext_resource type="Script" uid="uid://bhdv7nbvdgcal" path="res://scripts/CharacterVisual.cs" id="3_dqkch"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g2els"]
+radius = 0.25
+height = 1.83
+
+[node name="Player" type="CharacterBody3D" unique_id=1900298731 node_paths=PackedStringArray("_visual")]
+script = ExtResource("1_qhqgy")
+_visual = NodePath("character")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1834201780]
+shape = SubResource("CapsuleShape3D_g2els")
+
+[node name="character" parent="." unique_id=1056732314 instance=ExtResource("1_3vyb7")]
+script = ExtResource("3_dqkch")
